@@ -1,0 +1,88 @@
+[
+  {
+    "id": "KB_long-span_suspension_bridges_FE_001",
+    "type": "knowledge",
+    "text": "For long-span suspension bridges, a spine-beam finite element model can be used to efficiently capture global structural behaviour and dynamic characteristics, while multi-scale models are required to accurately represent local component responses, enabling a hierarchical BIM–FEM modelling strategy.",
+    "tags": ["suspension bridge", "spine-beam model", "multiscale FE", "modal analysis", "global-local behaviour"],
+    "source": "textbook",
+    "component": "deck",
+    "figure_description": "A long-span suspension bridge with a continuous deck supported by cables and towers, representing a system dominated by global structural behaviour.",
+    "structure_relation": ["deck → cable → tower → foundation"],
+    "priority": "low"
+  },
+
+  {
+    "id": "KB_long-span_suspension_bridges_FE_002",
+    "type": "knowledge",
+    "text": "In spine-beam finite element modelling of suspension bridges, major structural components such as the deck, towers, and approach spans are idealised as equivalent frame elements with assigned sectional properties, enabling efficient simulation of global stiffness and load transfer while preserving key mechanical characteristics.",
+    "tags": ["frame element", "spine-beam model", "equivalent section", "global stiffness", "suspension bridge"],
+    "source": "textbook",
+    "component": "deck",
+    "figure_description": "Sectional definitions of deck, tower, and cables are converted into simplified line elements, forming a global 3D spine-beam FE model of a suspension bridge.",
+    "structure_relation": ["deck → hanger → main cable → tower → foundation"],
+    "priority": "low"
+  },
+
+  {
+    "id": "KB_long-span_suspension_bridges_FE_003",
+    "type": "knowledge",
+    "text": "Modal analysis of long-span suspension bridges shows that the main deck and towers dominate dynamic behaviour, with a small number of low-order modes capturing most of the structural response, enabling FEM calibration and model reduction based on modal participation.",
+    "tags": ["modal analysis", "dynamic response", "mode shape", "mass participation", "suspension bridge"],
+    "source": "textbook",
+    "component": "deck",
+    "figure_description": "Low-order vibration mode shapes of a suspension bridge illustrating lateral and vertical deformation patterns primarily governed by the main deck and towers.",
+    "structure_relation": ["deck ↔ tower"],
+    "priority": "high"
+  },
+
+  {
+    "id": "KB_long-span_suspension_bridges_FE_004",
+    "type": "knowledge",
+    "text": "For steel long-span bridges, a constant modal damping ratio (e.g. ξ = 0.02) can be adopted to define proportional damping in FEM, enabling realistic simulation of structural energy dissipation in dynamic and seismic analyses.",
+    "tags": ["modal damping", "proportional damping", "steel bridge", "dynamic analysis", "FEM"],
+    "source": "textbook",
+    "component": "deck",
+    "figure_description": "Dynamic analysis setup where structural damping is defined through a constant modal damping ratio for global vibration modes of the bridge.",
+    "structure_relation": ["deck → global vibration modes"],
+    "priority": "high"
+  },
+
+  {
+    "id": "KB_long-span_suspension_bridges_FE_005",
+    "type": "knowledge",
+    "text": "In modal analysis of long-span bridges, a high modal mass participation ratio in the transverse direction (e.g. 60% within the first few modes) indicates that the main deck governs the dynamic response, allowing reduced-order FEM models to focus on dominant deck-related modes.",
+    "tags": ["modal mass participation", "transverse response", "main deck", "mode shapes", "model reduction"],
+    "source": "textbook",
+    "component": "deck",
+    "figure_description": "Low-order vibration modes showing transverse deformation of the bridge deck, demonstrating dominant contribution of deck modes to overall dynamic response.",
+    "structure_relation": ["deck → global dynamic response"],
+    "priority": "high"
+  },
+
+  {
+    "id": "KB_long-span_suspension_bridges_FE_006",
+    "type": "knowledge",
+    "text": "The first few low-frequency mode shapes of long-span suspension bridges are dominated by global lateral and vertical vibrations of the main deck and towers, indicating that these components control the overall dynamic response and should be prioritised in FEM modal calibration.",
+    "tags": ["mode shape", "global vibration", "main deck", "tower", "modal analysis"],
+    "source": "textbook",
+    "component": "deck",
+    "figure_description": "Low-order symmetric and asymmetric lateral and vertical mode shapes showing global deformation of the deck and tower system in a suspension bridge.",
+    "structure_relation": ["deck ↔ tower → global dynamic response"],
+    "priority": "high"
+  },
+
+  {
+    "id": "KB_footbridge_VIB_SERVICEABILITY_FREQUENCY_INTERACTION_001",
+    "type": "knowledge",
+    "text": "For footbridge vibration serviceability assessment, dynamic analysis is required when structural natural frequencies fall within pedestrian-induced excitation ranges, with separate evaluation in longitudinal, lateral, and vertical directions, although comfort criteria must be defined beyond frequency checks.",
+    "tags": ["vibration serviceability", "pedestrian loading", "natural frequency", "directional response", "dynamic assessment"],
+    "source": "textbook",
+    "component": "deck",
+    "figure_description": "Conceptual relationship between pedestrian-induced loading directions and bridge vibration modes, highlighting frequency interaction ranges triggering dynamic assessment.",
+    "structure_relation": ["pedestrian load → deck vibration → structural response"],
+    "priority": "high"
+  },
+
+  
+
+]

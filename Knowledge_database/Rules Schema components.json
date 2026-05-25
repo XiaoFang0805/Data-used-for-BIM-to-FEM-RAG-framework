@@ -1,0 +1,180 @@
+[
+  {
+    "type": "rule",
+    "id": "rule_deck_shell_101",
+    "if": {
+      "component": "deck",
+      "geometry": "thin"
+    },
+    "then": {
+      "element_type": "shell",
+      "mesh": "coarse_global",
+      "simplification": ["ignore_surface_details"]
+    },
+    "explanation": "Thin decks can be efficiently modelled using shell elements.",
+    "confidence": 0.95
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_deck_local_102",
+    "if": {
+      "component": "deck",
+      "analysis_type": "local"
+    },
+    "then": {
+      "element_type": "solid",
+      "mesh": "fine",
+      "material_model": "nonlinear"
+    },
+    "confidence": 0.95
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_girder_beam_103",
+    "if": {
+      "component": "girder",
+      "geometry": "slender"
+    },
+    "then": {
+      "element_type": "beam",
+      "simplification": ["section_based_modelling"]
+    },
+    "confidence": 0.95
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_girder_box_104",
+    "if": {
+      "component": "girder",
+      "section_type": "box"
+    },
+    "then": {
+      "element_type": "shell",
+      "note": "thin_walled_structure"
+    },
+    "confidence": 0.9
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_pier_beam_105",
+    "if": {
+      "component": "pier",
+      "geometry": "slender"
+    },
+    "then": {
+      "element_type": "beam",
+      "boundary_condition": "fixed_base"
+    },
+    "confidence": 0.95
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_pier_solid_106",
+    "if": {
+      "component": "pier",
+      "geometry": "massive"
+    },
+    "then": {
+      "element_type": "solid",
+      "mesh": "medium"
+    },
+    "confidence": 0.9
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_bearing_contact_107",
+    "if": {
+      "component": "bearing"
+    },
+    "then": {
+      "interaction": "surface_contact",
+      "boundary_condition": "allow_translation"
+    },
+    "confidence": 0.95
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_joint_release_108",
+    "if": {
+      "component": "joint"
+    },
+    "then": {
+      "constraint": "release_longitudinal",
+      "interaction": "gap_or_contact"
+    },
+    "confidence": 0.9
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_crossbeam_109",
+    "if": {
+      "component": "cross_beam"
+    },
+    "then": {
+      "element_type": "beam",
+      "function_effect": "lateral_stiffness"
+    },
+    "confidence": 0.9
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_reinf_global_110",
+    "if": {
+      "material": "RC",
+      "analysis_type": "global"
+    },
+    "then": {
+      "reinforcement_model": "smeared"
+    },
+    "confidence": 0.95
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_reinf_local_111",
+    "if": {
+      "material": "RC",
+      "analysis_type": "local"
+    },
+    "then": {
+      "reinforcement_model": "embedded"
+    },
+    "confidence": 0.95
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_contact_default_112",
+    "if": {
+      "interaction_type": "component_connection"
+    },
+    "then": {
+      "interaction": "tie_or_contact"
+    },
+    "confidence": 0.8
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_pointcloud_uncertainty_113",
+    "if": {
+      "input_type": "point_cloud"
+    },
+    "then": {
+      "caution": [
+        "geometry_error",
+        "boundary_uncertainty"
+      ]
+    },
+    "confidence": 0.95
+  }
+]

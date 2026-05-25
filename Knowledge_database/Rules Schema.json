@@ -1,0 +1,99 @@
+[
+  {
+    "type": "rule",
+    "id": "rule_arch_full_001",
+    "if": {
+      "bridge_type": "arch_bridge"
+    },
+    "then": {
+      "analysis_focus": ["compression", "arch_thrust"],
+      "critical_components": ["arch", "abutment"],
+      "element_strategy": {
+        "arch": "solid",
+        "deck": "shell"
+      },
+      "boundary_condition": {
+        "abutment": "fixed_with_horizontal_restraint"
+      },
+      "interaction": [
+        "deck-spandrel: tied",
+        "arch-abutment: fixed_contact"
+      ],
+      "simplification": [
+        "ignore_small_surface_details",
+        "simplify_spandrel_if_global_analysis"
+      ]
+    },
+    "explanation": "Arch bridges require accurate modelling of compression behaviour and horizontal thrust transfer.",
+    "confidence": 0.95
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_simply_full_002",
+    "if": {
+      "bridge_type": "simply_supported"
+    },
+    "then": {
+      "analysis_focus": ["bending", "shear"],
+      "element_strategy": {
+        "girder": "beam",
+        "deck": "shell"
+      },
+      "boundary_condition": {
+        "support": "pin_and_roller"
+      },
+      "interaction": [
+        "deck-girder: tied"
+      ],
+      "simplification": [
+        "use_beam_for_girder",
+        "ignore_secondary_components"
+      ]
+    },
+    "confidence": 0.95
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_continuous_full_003",
+    "if": {
+      "bridge_type": "continuous"
+    },
+    "then": {
+      "analysis_focus": ["negative_moment", "continuity"],
+      "boundary_condition": {
+        "pier": "moment_transfer"
+      },
+      "interaction": [
+        "deck-pier: rigid_connection"
+      ],
+      "simplification": [
+        "model_girder_as_beam",
+        "refine_mesh_at_supports"
+      ]
+    },
+    "confidence": 0.9
+  },
+
+  {
+    "type": "rule",
+    "id": "rule_rigid_frame_full_004",
+    "if": {
+      "bridge_type": "rigid_frame"
+    },
+    "then": {
+      "analysis_focus": ["frame_action"],
+      "boundary_condition": {
+        "pier-deck": "fully_rigid"
+      },
+      "interaction": [
+        "pier-deck: rigid_connection"
+      ],
+      "simplification": [
+        "avoid_beam_only_model_if_local_analysis"
+      ]
+    },
+    "confidence": 0.9
+  }
+]

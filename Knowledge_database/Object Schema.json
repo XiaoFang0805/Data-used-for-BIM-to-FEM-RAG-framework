@@ -1,0 +1,167 @@
+[
+  {
+    "type": "component",
+    "name": "deck",
+    "aliases": ["slab"],
+    "level1": ["simply_supported", "continuous", "cantilever", "rigid_frame", "arch_bridge"],
+    "properties": {
+      "material": ["RC", "steel", "prestressed_concrete"],
+      "geometry": ["thin", "thick"],
+      "shape": ["regular", "irregular"],
+      "section_type": ["rectangular", "box"],
+      "solid_type": ["solid", "hollow"],
+      "connections": ["girder", "bearing", "joint"],
+      "function": ["load_transfer"]
+    }
+  },
+  {
+    "type": "component",
+    "name": "girder",
+    "aliases": ["beam"],
+    "level1": ["simply_supported", "continuous", "cantilever"],
+    "properties": {
+      "material": ["steel", "RC", "prestressed_concrete"],
+      "geometry": ["slender"],
+      "shape": ["regular", "irregular"],
+      "section_type": ["I", "box", "rectangular"],
+      "solid_type": ["solid", "hollow"],
+      "connections": ["deck", "pier", "cross_beam"],
+      "function": ["load_transfer"]
+    }
+  },
+  {
+    "type": "component",
+    "name": "pier",
+    "aliases": ["column"],
+    "level1": ["continuous", "cantilever", "rigid_frame", "arch_bridge"],
+    "properties": {
+      "material": ["RC", "steel"],
+      "geometry": ["slender", "massive"],
+      "shape": ["regular", "irregular"],
+      "section_type": ["rectangular", "circular"],
+      "solid_type": ["solid", "hollow"],
+      "connections": ["foundation", "girder", "bearing"],
+      "function": ["vertical_support"]
+    }
+  },
+  {
+    "type": "component",
+    "name": "abutment",
+    "aliases": ["bridge_abutment"],
+    "level1": ["simply_supported", "continuous", "cantilever", "arch_bridge"],
+    "properties": {
+      "material": ["RC", "masonry"],
+      "geometry": ["massive"],
+      "shape": ["irregular"],
+      "section_type": ["rectangular"],
+      "solid_type": ["solid"],
+      "connections": ["deck", "foundation", "bearing"],
+      "function": ["support", "earth_retaining"]
+    }
+  },
+  {
+    "type": "component",
+    "name": "bearing",
+    "aliases": ["support_bearing"],
+    "level1": ["simply_supported", "continuous", "cantilever"],
+    "properties": {
+      "material": ["steel", "rubber"],
+      "geometry": ["compact"],
+      "shape": ["regular"],
+      "section_type": ["rectangular", "circular"],
+      "solid_type": ["solid"],
+      "connections": ["deck", "pier", "abutment"],
+      "function": ["load_transfer", "movement_allowance"]
+    }
+  },
+  {
+    "type": "component",
+    "name": "foundation",
+    "aliases": ["footing"],
+    "level1": ["simply_supported", "continuous", "cantilever", "rigid_frame", "arch_bridge"],
+    "properties": {
+      "material": ["RC"],
+      "geometry": ["massive"],
+      "shape": ["regular"],
+      "section_type": ["rectangular"],
+      "solid_type": ["solid"],
+      "connections": ["pier", "abutment"],
+      "function": ["load_transfer_to_ground"]
+    }
+  },
+  {
+    "type": "component",
+    "name": "cross_beam",
+    "aliases": ["diaphragm"],
+    "level1": ["simply_supported", "continuous", "cantilever"],
+    "properties": {
+      "material": ["RC", "steel"],
+      "geometry": ["short", "compact"],
+      "shape": ["regular"],
+      "section_type": ["rectangular"],
+      "solid_type": ["solid"],
+      "connections": ["girder"],
+      "function": ["lateral_stability"]
+    }
+  },
+  {
+    "type": "component",
+    "name": "joint",
+    "aliases": ["expansion_joint"],
+    "level1": ["simply_supported", "continuous", "cantilever"],
+    "properties": {
+      "material": ["steel", "rubber"],
+      "geometry": ["thin"],
+      "shape": ["regular"],
+      "section_type": ["linear"],
+      "solid_type": ["solid"],
+      "connections": ["deck"],
+      "function": ["movement_allowance"]
+    }
+  },
+  {
+    "type": "component",
+    "name": "arch",
+    "aliases": [],
+    "level1": ["arch_bridge"],
+    "properties": {
+      "material": ["masonry", "RC", "steel"],
+      "geometry": ["curved"],
+      "shape": ["regular"],
+      "section_type": ["rectangular", "box"],
+      "solid_type": ["solid", "hollow"],
+      "connections": ["spandrel", "abutment"],
+      "function": ["compression_structure"]
+    }
+  },
+  {
+    "type": "component",
+    "name": "spandrel",
+    "aliases": ["spandrel_wall"],
+    "level1": ["arch_bridge"],
+    "properties": {
+      "material": ["masonry", "RC"],
+      "geometry": ["irregular"],
+      "shape": ["irregular"],
+      "section_type": ["rectangular"],
+      "solid_type": ["solid"],
+      "connections": ["deck", "arch"],
+      "function": ["load_transfer"]
+    }
+  },
+  {
+    "type": "component",
+    "name": "wing_wall",
+    "aliases": [],
+    "level1": ["arch_bridge"],
+    "properties": {
+      "material": ["RC", "masonry"],
+      "geometry": ["massive"],
+      "shape": ["irregular"],
+      "section_type": ["rectangular"],
+      "solid_type": ["solid"],
+      "connections": ["abutment"],
+      "function": ["earth_retaining"]
+    }
+  }
+]
